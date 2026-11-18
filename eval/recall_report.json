@@ -1,0 +1,664 @@
+{
+  "date": "2026-11-18",
+  "golden_set": "eval/golden_set.json v1",
+  "corpus_documents": 8,
+  "corpus_chunks": 26,
+  "chunking": {
+    "max_words": 450,
+    "overlap_words": 50
+  },
+  "providers": {
+    "embedding": "FakeEmbeddingProvider (deterministic, offline, not a real model)",
+    "retrieval": "BM25 plus vector, fused with reciprocal rank fusion (rrf_k=60)"
+  },
+  "question_count": 26,
+  "ks": [
+    1,
+    3,
+    5
+  ],
+  "hit_rule": "a top k chunk matching both expected_doc_id and expected_heading",
+  "recall": {
+    "bm25": {
+      "recall@1": 0.8846153846153846,
+      "recall@3": 1.0,
+      "recall@5": 1.0
+    },
+    "vector": {
+      "recall@1": 0.6538461538461539,
+      "recall@3": 0.8461538461538461,
+      "recall@5": 0.9230769230769231
+    },
+    "hybrid": {
+      "recall@1": 0.7307692307692307,
+      "recall@3": 0.9615384615384616,
+      "recall@5": 0.9615384615384616
+    }
+  },
+  "per_question": [
+    {
+      "id": "q01",
+      "category": "direct_fact",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "LED Codes",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "gateway-device-manual / Gateway Device Manual > LED Codes"
+    },
+    {
+      "id": "q02",
+      "category": "direct_fact",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "LED Codes",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "gateway-device-manual / Gateway Device Manual > LED Codes"
+    },
+    {
+      "id": "q03",
+      "category": "procedure",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "Power and Reset",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "gateway-device-manual / Gateway Device Manual > Power and Reset",
+      "vector": {
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": true
+      },
+      "vector_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation",
+      "hybrid": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation"
+    },
+    {
+      "id": "q04",
+      "category": "procedure",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "Power and Reset",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "gateway-device-manual / Gateway Device Manual > Power and Reset",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "gateway-device-manual / Gateway Device Manual > Power and Reset",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "gateway-device-manual / Gateway Device Manual > Power and Reset"
+    },
+    {
+      "id": "q05",
+      "category": "direct_fact",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "Connectivity",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "gateway-device-manual / Gateway Device Manual > Connectivity",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "gateway-device-manual / Gateway Device Manual > Connectivity",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "gateway-device-manual / Gateway Device Manual > Connectivity"
+    },
+    {
+      "id": "q06",
+      "category": "direct_fact",
+      "expected_doc_id": "sensor-node-manual",
+      "expected_heading": "Overview",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "sensor-node-manual / Sensor Node Manual > Overview"
+    },
+    {
+      "id": "q07",
+      "category": "direct_fact",
+      "expected_doc_id": "sensor-node-manual",
+      "expected_heading": "Battery Behaviour",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "sensor-node-manual / Sensor Node Manual > Battery Behaviour",
+      "vector": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Symptoms",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "sensor-node-manual / Sensor Node Manual > Battery Behaviour"
+    },
+    {
+      "id": "q08",
+      "category": "direct_fact",
+      "expected_doc_id": "sensor-node-manual",
+      "expected_heading": "Status States",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "sensor-node-manual / Sensor Node Manual > Status States",
+      "vector": {
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Common Causes",
+      "hybrid": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "sensor-node-manual / Sensor Node Manual > Pairing"
+    },
+    {
+      "id": "q09",
+      "category": "procedure",
+      "expected_doc_id": "sensor-node-manual",
+      "expected_heading": "Pairing",
+      "bm25": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+      "vector": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+      "hybrid": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "sensor-node-manual / Sensor Node Manual > Overview"
+    },
+    {
+      "id": "q10",
+      "category": "procedure",
+      "expected_doc_id": "config-rollout-runbook",
+      "expected_heading": "Prechecks",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks"
+    },
+    {
+      "id": "q11",
+      "category": "procedure",
+      "expected_doc_id": "config-rollout-runbook",
+      "expected_heading": "Rollout Steps",
+      "bm25": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks",
+      "vector": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks",
+      "hybrid": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks"
+    },
+    {
+      "id": "q12",
+      "category": "procedure",
+      "expected_doc_id": "config-rollout-runbook",
+      "expected_heading": "Rollback",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback"
+    },
+    {
+      "id": "q13",
+      "category": "procedure",
+      "expected_doc_id": "firmware-update-runbook",
+      "expected_heading": "Prechecks",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "firmware-update-runbook / Firmware Update Runbook > Prechecks",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "firmware-update-runbook / Firmware Update Runbook > Prechecks",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "firmware-update-runbook / Firmware Update Runbook > Prechecks"
+    },
+    {
+      "id": "q14",
+      "category": "procedure",
+      "expected_doc_id": "firmware-update-runbook",
+      "expected_heading": "Update Steps",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "firmware-update-runbook / Firmware Update Runbook > Update Steps",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "firmware-update-runbook / Firmware Update Runbook > Update Steps",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "firmware-update-runbook / Firmware Update Runbook > Update Steps"
+    },
+    {
+      "id": "q15",
+      "category": "troubleshooting",
+      "expected_doc_id": "firmware-update-runbook",
+      "expected_heading": "Failure Handling",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "firmware-update-runbook / Firmware Update Runbook > Failure Handling",
+      "vector": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "firmware-update-runbook / Firmware Update Runbook > Failure Handling"
+    },
+    {
+      "id": "q16",
+      "category": "troubleshooting",
+      "expected_doc_id": "connectivity-loss-guide",
+      "expected_heading": "Symptoms",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Symptoms",
+      "vector": {
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": true
+      },
+      "vector_top1": "gateway-device-manual / Gateway Device Manual > Connectivity",
+      "hybrid": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "gateway-device-manual / Gateway Device Manual > Connectivity"
+    },
+    {
+      "id": "q17",
+      "category": "troubleshooting",
+      "expected_doc_id": "connectivity-loss-guide",
+      "expected_heading": "Diagnosis Steps",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Diagnosis Steps",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Diagnosis Steps",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Diagnosis Steps"
+    },
+    {
+      "id": "q18",
+      "category": "troubleshooting",
+      "expected_doc_id": "connectivity-loss-guide",
+      "expected_heading": "Escalation",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation"
+    },
+    {
+      "id": "q19",
+      "category": "troubleshooting",
+      "expected_doc_id": "battery-drain-guide",
+      "expected_heading": "Symptoms",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Symptoms",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Symptoms",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Symptoms"
+    },
+    {
+      "id": "q20",
+      "category": "troubleshooting",
+      "expected_doc_id": "battery-drain-guide",
+      "expected_heading": "Common Causes",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Common Causes",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Common Causes",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Common Causes"
+    },
+    {
+      "id": "q21",
+      "category": "troubleshooting",
+      "expected_doc_id": "battery-drain-guide",
+      "expected_heading": "Diagnosis Steps",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Diagnosis Steps",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Diagnosis Steps",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Diagnosis Steps"
+    },
+    {
+      "id": "q22",
+      "category": "troubleshooting",
+      "expected_doc_id": "failed-rollout-guide",
+      "expected_heading": "Diagnosis Steps",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "failed-rollout-guide / Failed Rollout Troubleshooting Guide > Diagnosis Steps",
+      "vector": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "failed-rollout-guide / Failed Rollout Troubleshooting Guide > Diagnosis Steps"
+    },
+    {
+      "id": "q23",
+      "category": "troubleshooting",
+      "expected_doc_id": "failed-rollout-guide",
+      "expected_heading": "Prevention",
+      "bm25": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "failed-rollout-guide / Failed Rollout Troubleshooting Guide > Prevention",
+      "hybrid": {
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback"
+    },
+    {
+      "id": "q24",
+      "category": "direct_fact",
+      "expected_doc_id": "operations-faq",
+      "expected_heading": "Maintenance Windows",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "operations-faq / Operations FAQ > Maintenance Windows",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "operations-faq / Operations FAQ > Maintenance Windows",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "operations-faq / Operations FAQ > Maintenance Windows"
+    },
+    {
+      "id": "q25",
+      "category": "direct_fact",
+      "expected_doc_id": "operations-faq",
+      "expected_heading": "Escalation Policy",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "operations-faq / Operations FAQ > Escalation Policy",
+      "vector": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "vector_top1": "operations-faq / Operations FAQ > Escalation Policy",
+      "hybrid": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "hybrid_top1": "operations-faq / Operations FAQ > Escalation Policy"
+    },
+    {
+      "id": "q26",
+      "category": "direct_fact",
+      "expected_doc_id": "operations-faq",
+      "expected_heading": "Data Retention",
+      "bm25": {
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      "bm25_top1": "operations-faq / Operations FAQ > Data Retention",
+      "vector": {
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      "vector_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation",
+      "hybrid": {
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      "hybrid_top1": "gateway-device-manual / Gateway Device Manual > Overview"
+    }
+  ]
+}
