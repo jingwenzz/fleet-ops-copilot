@@ -2,14 +2,14 @@
 
 Device operations assistant that answers questions over operations documents with citations, refuses when evidence is insufficient, and uses tools over simulated fleet data for diagnosis.
 
-Status: early build. Corpus ingestion, chunking, hybrid retrieval (BM25 plus vector, fused with reciprocal rank fusion), and the grounded question answering service are in place, with a first recall evaluation in `eval/`. The agent loop and the full evaluation are built in later steps and are not claimed here.
+Status: early build. Corpus ingestion, chunking, hybrid retrieval (BM25 plus vector, fused with reciprocal rank fusion), the grounded question answering service, and the agent tool calling loop over simulated fleet data are in place, with a first recall evaluation in `eval/`. The full evaluation is built in a later step and is not claimed here.
 
 All fleet and document content in `corpus/` is fictional simulation data for a portfolio project.
 
 ## Layout
 
 - `corpus/`: self authored Markdown operations documents with front matter metadata.
-- `src/fleet_ops_copilot/`: chunking, provider interfaces, local vector store, ingestion, hybrid retrieval, recall evaluation, the QA service (`qa.py`), and its FastAPI layer (`api.py`).
+- `src/fleet_ops_copilot/`: chunking, provider interfaces, local vector store, ingestion, hybrid retrieval, recall evaluation, the QA service (`qa.py`), its FastAPI layer (`api.py`), the simulated fleet data (`fleet_data.py`), and the agent loop (`agent.py`).
 - `eval/`: golden set v1 and the recall evaluation script with its generated report.
 - `tests/`: offline tests using a deterministic fake embedding provider. No API key is required.
 - `DESIGN.md`: architecture, corpus plan, and evaluation plan.
@@ -32,6 +32,10 @@ curl -X POST localhost:8000/ask -H "Content-Type: application/json" \
 ```
 
 The default language model is a deterministic extractive stand in that copies the strongest source sentences with their citations. It is not a real model. A real provider can be wired behind the same interface once an API key is supplied.
+
+## Agent
+
+The agent answers questions that need fleet state, not just documents. It runs a hand written decide, call, observe loop with three tools: `get_device_status` and `get_rollout_status` over the simulated fleet table in `fleet_data.py`, and `search_docs` over the hybrid retriever. A deterministic rule based planner routes the question: status tools for a specific device or rollout, document search for how and why questions, and both combined for a diagnosis (fetch the state first, then search the matching troubleshooting guide). Every tool call is logged with its step, timestamp, arguments, result summary, and duration, and the log is part of the response. The loop stops after at most 6 tool calls and then returns a partial answer that states what could not be confirmed. An unknown device or rollout id returns a not found result, and the agent says so instead of guessing a state.
 
 ## Limitations
 
