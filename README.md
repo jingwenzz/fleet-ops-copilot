@@ -2,7 +2,7 @@
 
 Device operations assistant that answers questions over operations documents with citations, refuses when evidence is insufficient, and uses tools over simulated fleet data for diagnosis.
 
-Status: early build. Corpus ingestion, chunking, hybrid retrieval (BM25 plus vector, fused with reciprocal rank fusion), the grounded question answering service, and the agent tool calling loop over simulated fleet data are in place, with a first recall evaluation in `eval/`. The full evaluation is built in a later step and is not claimed here.
+Status: early build. Corpus ingestion, chunking, hybrid retrieval (BM25 plus vector, fused with reciprocal rank fusion), the grounded question answering service, the agent tool calling loop over simulated fleet data, and the full evaluation over golden set v2 are in place. A scripted demo and final polish are built in a later step and are not claimed here.
 
 All fleet and document content in `corpus/` is fictional simulation data for a portfolio project.
 
@@ -10,7 +10,7 @@ All fleet and document content in `corpus/` is fictional simulation data for a p
 
 - `corpus/`: self authored Markdown operations documents with front matter metadata.
 - `src/fleet_ops_copilot/`: chunking, provider interfaces, local vector store, ingestion, hybrid retrieval, recall evaluation, the QA service (`qa.py`), its FastAPI layer (`api.py`), the simulated fleet data (`fleet_data.py`), and the agent loop (`agent.py`).
-- `eval/`: golden set v1 and the recall evaluation script with its generated report.
+- `eval/`: golden set v2 (35 questions: 26 answerable, 5 refusal, 4 agent), the recall evaluation script, and the full evaluation script with its generated reports.
 - `tests/`: offline tests using a deterministic fake embedding provider. No API key is required.
 - `DESIGN.md`: architecture, corpus plan, and evaluation plan.
 
@@ -36,6 +36,14 @@ The default language model is a deterministic extractive stand in that copies th
 ## Agent
 
 The agent answers questions that need fleet state, not just documents. It runs a hand written decide, call, observe loop with three tools: `get_device_status` and `get_rollout_status` over the simulated fleet table in `fleet_data.py`, and `search_docs` over the hybrid retriever. A deterministic rule based planner routes the question: status tools for a specific device or rollout, document search for how and why questions, and both combined for a diagnosis (fetch the state first, then search the matching troubleshooting guide). Every tool call is logged with its step, timestamp, arguments, result summary, and duration, and the log is part of the response. The loop stops after at most 6 tool calls and then returns a partial answer that states what could not be confirmed. An unknown device or rollout id returns a not found result, and the agent says so instead of guessing a state.
+
+## Evaluation
+
+```bash
+python eval/evaluate_full.py
+```
+
+The full evaluation runs golden set v2 and writes `eval/full_report.json` and `eval/full_report.md`. It reports retrieval recall@k for BM25, vector, and hybrid separately, QA groundedness under a documented lexical rubric (every answer sentence must be supported by the chunks it cites, at least 90 percent content token overlap), refusal correctness on questions the corpus deliberately does not answer, and agent tool sequence and answer fact checks. One known limitation probe (a purple LED question the corpus never mentions) is run and reported separately, never counted in the metrics. All numbers come from the actual run with the deterministic fake embedding provider and the extractive language model stand in, so they measure this offline pipeline, not a real model.
 
 ## Limitations
 
