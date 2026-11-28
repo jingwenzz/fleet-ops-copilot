@@ -33,7 +33,7 @@ def main() -> None:
     result = evaluate_recall(retriever, questions, ks=(1, 3, 5))
     report = {
         "date": date.today().isoformat(),
-        "golden_set": "eval/golden_set.json v1",
+        "golden_set": "eval/golden_set.json v2 (answerable questions only)",
         "corpus_documents": len({c.doc_id for c in chunks}),
         "corpus_chunks": len(chunks),
         "chunking": {"max_words": config.max_words, "overlap_words": config.overlap_words},
