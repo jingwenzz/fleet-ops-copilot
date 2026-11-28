@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-18",
-  "golden_set": "eval/golden_set.json v1",
+  "date": "2026-11-28",
+  "golden_set": "eval/golden_set.json v2 (answerable questions only)",
   "corpus_documents": 8,
   "corpus_chunks": 26,
   "chunking": {

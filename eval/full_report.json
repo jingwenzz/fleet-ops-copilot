@@ -1,0 +1,1791 @@
+{
+  "date": "2026-11-28",
+  "golden_set": "eval/golden_set.json v2",
+  "corpus_documents": 8,
+  "corpus_chunks": 26,
+  "chunking": {
+    "max_words": 450,
+    "overlap_words": 50
+  },
+  "providers": {
+    "embedding": "FakeEmbeddingProvider (deterministic, offline, not a real model)",
+    "llm": "ExtractiveLLMProvider (deterministic offline stand in, not a real model)",
+    "retrieval": "BM25 plus vector, fused with reciprocal rank fusion (rrf_k=60)"
+  },
+  "groundedness_rubric": "An answer is grounded when every sentence is supported by the chunks it cites: the citation must resolve to a retrieved source chunk, and at least 90 percent of the sentence content tokens must appear in the cited chunk text (light prefix matching). This is a lexical support check, not semantic entailment.",
+  "recall": {
+    "question_count": 26,
+    "ks": [
+      1,
+      3,
+      5
+    ],
+    "hit_rule": "a top k chunk matching both expected_doc_id and expected_heading",
+    "recall": {
+      "bm25": {
+        "recall@1": 0.8846153846153846,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      },
+      "vector": {
+        "recall@1": 0.6538461538461539,
+        "recall@3": 0.8461538461538461,
+        "recall@5": 0.9230769230769231
+      },
+      "hybrid": {
+        "recall@1": 0.7307692307692307,
+        "recall@3": 0.9615384615384616,
+        "recall@5": 0.9615384615384616
+      }
+    },
+    "per_question": [
+      {
+        "id": "q01",
+        "category": "direct_fact",
+        "expected_doc_id": "gateway-device-manual",
+        "expected_heading": "LED Codes",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "gateway-device-manual / Gateway Device Manual > LED Codes"
+      },
+      {
+        "id": "q02",
+        "category": "direct_fact",
+        "expected_doc_id": "gateway-device-manual",
+        "expected_heading": "LED Codes",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "gateway-device-manual / Gateway Device Manual > LED Codes"
+      },
+      {
+        "id": "q03",
+        "category": "procedure",
+        "expected_doc_id": "gateway-device-manual",
+        "expected_heading": "Power and Reset",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "gateway-device-manual / Gateway Device Manual > Power and Reset",
+        "vector": {
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": true
+        },
+        "vector_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation",
+        "hybrid": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation"
+      },
+      {
+        "id": "q04",
+        "category": "procedure",
+        "expected_doc_id": "gateway-device-manual",
+        "expected_heading": "Power and Reset",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "gateway-device-manual / Gateway Device Manual > Power and Reset",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "gateway-device-manual / Gateway Device Manual > Power and Reset",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "gateway-device-manual / Gateway Device Manual > Power and Reset"
+      },
+      {
+        "id": "q05",
+        "category": "direct_fact",
+        "expected_doc_id": "gateway-device-manual",
+        "expected_heading": "Connectivity",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "gateway-device-manual / Gateway Device Manual > Connectivity",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "gateway-device-manual / Gateway Device Manual > Connectivity",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "gateway-device-manual / Gateway Device Manual > Connectivity"
+      },
+      {
+        "id": "q06",
+        "category": "direct_fact",
+        "expected_doc_id": "sensor-node-manual",
+        "expected_heading": "Overview",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "sensor-node-manual / Sensor Node Manual > Overview"
+      },
+      {
+        "id": "q07",
+        "category": "direct_fact",
+        "expected_doc_id": "sensor-node-manual",
+        "expected_heading": "Battery Behaviour",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "sensor-node-manual / Sensor Node Manual > Battery Behaviour",
+        "vector": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Symptoms",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "sensor-node-manual / Sensor Node Manual > Battery Behaviour"
+      },
+      {
+        "id": "q08",
+        "category": "direct_fact",
+        "expected_doc_id": "sensor-node-manual",
+        "expected_heading": "Status States",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "sensor-node-manual / Sensor Node Manual > Status States",
+        "vector": {
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": false
+        },
+        "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Common Causes",
+        "hybrid": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "sensor-node-manual / Sensor Node Manual > Pairing"
+      },
+      {
+        "id": "q09",
+        "category": "procedure",
+        "expected_doc_id": "sensor-node-manual",
+        "expected_heading": "Pairing",
+        "bm25": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+        "vector": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+        "hybrid": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "sensor-node-manual / Sensor Node Manual > Overview"
+      },
+      {
+        "id": "q10",
+        "category": "procedure",
+        "expected_doc_id": "config-rollout-runbook",
+        "expected_heading": "Prechecks",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks"
+      },
+      {
+        "id": "q11",
+        "category": "procedure",
+        "expected_doc_id": "config-rollout-runbook",
+        "expected_heading": "Rollout Steps",
+        "bm25": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks",
+        "vector": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks",
+        "hybrid": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "config-rollout-runbook / Configuration Rollout Runbook > Prechecks"
+      },
+      {
+        "id": "q12",
+        "category": "procedure",
+        "expected_doc_id": "config-rollout-runbook",
+        "expected_heading": "Rollback",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback"
+      },
+      {
+        "id": "q13",
+        "category": "procedure",
+        "expected_doc_id": "firmware-update-runbook",
+        "expected_heading": "Prechecks",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "firmware-update-runbook / Firmware Update Runbook > Prechecks",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "firmware-update-runbook / Firmware Update Runbook > Prechecks",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "firmware-update-runbook / Firmware Update Runbook > Prechecks"
+      },
+      {
+        "id": "q14",
+        "category": "procedure",
+        "expected_doc_id": "firmware-update-runbook",
+        "expected_heading": "Update Steps",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "firmware-update-runbook / Firmware Update Runbook > Update Steps",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "firmware-update-runbook / Firmware Update Runbook > Update Steps",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "firmware-update-runbook / Firmware Update Runbook > Update Steps"
+      },
+      {
+        "id": "q15",
+        "category": "troubleshooting",
+        "expected_doc_id": "firmware-update-runbook",
+        "expected_heading": "Failure Handling",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "firmware-update-runbook / Firmware Update Runbook > Failure Handling",
+        "vector": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "sensor-node-manual / Sensor Node Manual > Overview",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "firmware-update-runbook / Firmware Update Runbook > Failure Handling"
+      },
+      {
+        "id": "q16",
+        "category": "troubleshooting",
+        "expected_doc_id": "connectivity-loss-guide",
+        "expected_heading": "Symptoms",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Symptoms",
+        "vector": {
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": true
+        },
+        "vector_top1": "gateway-device-manual / Gateway Device Manual > Connectivity",
+        "hybrid": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "gateway-device-manual / Gateway Device Manual > Connectivity"
+      },
+      {
+        "id": "q17",
+        "category": "troubleshooting",
+        "expected_doc_id": "connectivity-loss-guide",
+        "expected_heading": "Diagnosis Steps",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Diagnosis Steps",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Diagnosis Steps",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Diagnosis Steps"
+      },
+      {
+        "id": "q18",
+        "category": "troubleshooting",
+        "expected_doc_id": "connectivity-loss-guide",
+        "expected_heading": "Escalation",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation"
+      },
+      {
+        "id": "q19",
+        "category": "troubleshooting",
+        "expected_doc_id": "battery-drain-guide",
+        "expected_heading": "Symptoms",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Symptoms",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Symptoms",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Symptoms"
+      },
+      {
+        "id": "q20",
+        "category": "troubleshooting",
+        "expected_doc_id": "battery-drain-guide",
+        "expected_heading": "Common Causes",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Common Causes",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Common Causes",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Common Causes"
+      },
+      {
+        "id": "q21",
+        "category": "troubleshooting",
+        "expected_doc_id": "battery-drain-guide",
+        "expected_heading": "Diagnosis Steps",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Diagnosis Steps",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Diagnosis Steps",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "battery-drain-guide / Battery Drain Troubleshooting Guide > Diagnosis Steps"
+      },
+      {
+        "id": "q22",
+        "category": "troubleshooting",
+        "expected_doc_id": "failed-rollout-guide",
+        "expected_heading": "Diagnosis Steps",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "failed-rollout-guide / Failed Rollout Troubleshooting Guide > Diagnosis Steps",
+        "vector": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "gateway-device-manual / Gateway Device Manual > LED Codes",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "failed-rollout-guide / Failed Rollout Troubleshooting Guide > Diagnosis Steps"
+      },
+      {
+        "id": "q23",
+        "category": "troubleshooting",
+        "expected_doc_id": "failed-rollout-guide",
+        "expected_heading": "Prevention",
+        "bm25": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "failed-rollout-guide / Failed Rollout Troubleshooting Guide > Prevention",
+        "hybrid": {
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "config-rollout-runbook / Configuration Rollout Runbook > Rollback"
+      },
+      {
+        "id": "q24",
+        "category": "direct_fact",
+        "expected_doc_id": "operations-faq",
+        "expected_heading": "Maintenance Windows",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "operations-faq / Operations FAQ > Maintenance Windows",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "operations-faq / Operations FAQ > Maintenance Windows",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "operations-faq / Operations FAQ > Maintenance Windows"
+      },
+      {
+        "id": "q25",
+        "category": "direct_fact",
+        "expected_doc_id": "operations-faq",
+        "expected_heading": "Escalation Policy",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "operations-faq / Operations FAQ > Escalation Policy",
+        "vector": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "vector_top1": "operations-faq / Operations FAQ > Escalation Policy",
+        "hybrid": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "hybrid_top1": "operations-faq / Operations FAQ > Escalation Policy"
+      },
+      {
+        "id": "q26",
+        "category": "direct_fact",
+        "expected_doc_id": "operations-faq",
+        "expected_heading": "Data Retention",
+        "bm25": {
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true
+        },
+        "bm25_top1": "operations-faq / Operations FAQ > Data Retention",
+        "vector": {
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": false
+        },
+        "vector_top1": "connectivity-loss-guide / Connectivity Loss Troubleshooting Guide > Escalation",
+        "hybrid": {
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": false
+        },
+        "hybrid_top1": "gateway-device-manual / Gateway Device Manual > Overview"
+      }
+    ]
+  },
+  "qa": {
+    "answerable_count": 26,
+    "answered_count": 26,
+    "answer_rate": 1.0,
+    "grounded_count": 26,
+    "grounded_rate_of_answered": 1.0,
+    "refusal_count": 5,
+    "refusal_correct_count": 5,
+    "refusal_accuracy": 1.0,
+    "per_question": [
+      {
+        "id": "q01",
+        "category": "direct_fact",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "A solid green LED means the gateway is online and connected. [gateway-device-manual, Gateway Device Manual > LED Codes] A solid amber LED means the gateway is online on a local link but cannot reach the cloud. [gateway-device-manual, Gateway Device Manual > LED Codes] Connectivity loss means a gateway shows a solid amber LED or devices stop reporting for more than thirty minutes while they still have power. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Symptoms] A solid amber LED means a local link without cloud reachability, so check the site router and internet connection next. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "A solid green LED means the gateway is online and connected.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > LED Codes]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A solid amber LED means the gateway is online on a local link but cannot reach the cloud.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > LED Codes]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Connectivity loss means a gateway shows a solid amber LED or devices stop reporting for more than thirty minutes while they still have power.",
+              "citations": [
+                "[connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A solid amber LED means a local link without cloud reachability, so check the site router and internet connection next.",
+              "citations": [
+                "[connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q02",
+        "category": "direct_fact",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "A solid green LED means the gateway is online and connected. [gateway-device-manual, Gateway Device Manual > LED Codes] A blinking green LED means the gateway is connecting. [gateway-device-manual, Gateway Device Manual > LED Codes] A solid amber LED means the gateway is online on a local link but cannot reach the cloud. [gateway-device-manual, Gateway Device Manual > LED Codes] A blinking red LED means a hardware fault. [gateway-device-manual, Gateway Device Manual > LED Codes]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "A solid green LED means the gateway is online and connected.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > LED Codes]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A blinking green LED means the gateway is connecting.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > LED Codes]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A solid amber LED means the gateway is online on a local link but cannot reach the cloud.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > LED Codes]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A blinking red LED means a hardware fault.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > LED Codes]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q03",
+        "category": "procedure",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Third restart the gateway by holding the reset button for three seconds. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps] To restart the gateway, hold the reset button for three seconds and release it. [gateway-device-manual, Gateway Device Manual > Power and Reset] To factory reset the gateway, hold the reset button for fifteen seconds until the LED turns white, then release it. [gateway-device-manual, Gateway Device Manual > Power and Reset]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Third restart the gateway by holding the reset button for three seconds.",
+              "citations": [
+                "[connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "To restart the gateway, hold the reset button for three seconds and release it.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > Power and Reset]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "To factory reset the gateway, hold the reset button for fifteen seconds until the LED turns white, then release it.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > Power and Reset]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q04",
+        "category": "procedure",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "To restart the gateway, hold the reset button for three seconds and release it. [gateway-device-manual, Gateway Device Manual > Power and Reset] To factory reset the gateway, hold the reset button for fifteen seconds until the LED turns white, then release it. [gateway-device-manual, Gateway Device Manual > Power and Reset] Third restart the gateway by holding the reset button for three seconds. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "To restart the gateway, hold the reset button for three seconds and release it.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > Power and Reset]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "To factory reset the gateway, hold the reset button for fifteen seconds until the LED turns white, then release it.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > Power and Reset]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Third restart the gateway by holding the reset button for three seconds.",
+              "citations": [
+                "[connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q05",
+        "category": "direct_fact",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "The gateway prefers wired Ethernet and falls back to Wi-Fi. [gateway-device-manual, Gateway Device Manual > Connectivity]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "The gateway prefers wired Ethernet and falls back to Wi-Fi.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > Connectivity]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q06",
+        "category": "direct_fact",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "A sensor node measures temperature and humidity and sends readings to a gateway every ten minutes. [sensor-node-manual, Sensor Node Manual > Overview]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "A sensor node measures temperature and humidity and sends readings to a gateway every ten minutes.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Overview]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q07",
+        "category": "direct_fact",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Replace the battery with a CR2477 cell when the level stays below 20 percent for more than a day. [sensor-node-manual, Sensor Node Manual > Battery Behaviour] Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life. [battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms] Sensor nodes are battery powered and are fictional simulation devices. [sensor-node-manual, Sensor Node Manual > Overview] If voltage falls steadily even with good signal and a normal interval, replace the battery cell. [battery-drain-guide, Battery Drain Troubleshooting Guide > Diagnosis Steps]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Replace the battery with a CR2477 cell when the level stays below 20 percent for more than a day.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Battery Behaviour]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life.",
+              "citations": [
+                "[battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Sensor nodes are battery powered and are fictional simulation devices.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Overview]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "If voltage falls steadily even with good signal and a normal interval, replace the battery cell.",
+              "citations": [
+                "[battery-drain-guide, Battery Drain Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q08",
+        "category": "direct_fact",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "A node can be in one of four states: active, idle, low battery, or unreachable. [sensor-node-manual, Sensor Node Manual > Status States] Unreachable means the gateway has not heard from the node for more than thirty minutes. [sensor-node-manual, Sensor Node Manual > Status States] An unreachable node should first be checked for battery and distance from the gateway. [sensor-node-manual, Sensor Node Manual > Status States] Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life. [battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "A node can be in one of four states: active, idle, low battery, or unreachable.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Status States]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Unreachable means the gateway has not heard from the node for more than thirty minutes.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Status States]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "An unreachable node should first be checked for battery and distance from the gateway.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Status States]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life.",
+              "citations": [
+                "[battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q09",
+        "category": "procedure",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "A sensor node measures temperature and humidity and sends readings to a gateway every ten minutes. [sensor-node-manual, Sensor Node Manual > Overview] Sensor nodes are battery powered and are fictional simulation devices. [sensor-node-manual, Sensor Node Manual > Overview] To pair a node, press its side button once so the LED blinks blue, then confirm the node in the console within two minutes. [sensor-node-manual, Sensor Node Manual > Pairing] Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life. [battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "A sensor node measures temperature and humidity and sends readings to a gateway every ten minutes.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Overview]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Sensor nodes are battery powered and are fictional simulation devices.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Overview]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "To pair a node, press its side button once so the LED blinks blue, then confirm the node in the console within two minutes.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Pairing]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life.",
+              "citations": [
+                "[battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q10",
+        "category": "procedure",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Before starting a configuration rollout, confirm the target device group is listed, confirm no other rollout is active for the same group, and confirm at least 90 percent of target devices were seen in the last hour. [config-rollout-runbook, Configuration Rollout Runbook > Prechecks]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Before starting a configuration rollout, confirm the target device group is listed, confirm no other rollout is active for the same group, and confirm at least 90 percent of target devices were seen in the last hour.",
+              "citations": [
+                "[config-rollout-runbook, Configuration Rollout Runbook > Prechecks]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q11",
+        "category": "procedure",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Before starting a configuration rollout, confirm the target device group is listed, confirm no other rollout is active for the same group, and confirm at least 90 percent of target devices were seen in the last hour. [config-rollout-runbook, Configuration Rollout Runbook > Prechecks] Next apply it to a canary group of five percent of devices. [config-rollout-runbook, Configuration Rollout Runbook > Rollout Steps] If the canary is healthy, expand to fifty percent, wait fifteen minutes again, and then expand to all devices. [config-rollout-runbook, Configuration Rollout Runbook > Rollout Steps] Always run the canary step, never skip the fifteen minute canary wait, and validate a new configuration on one device of each target model before creating the rollout. [failed-rollout-guide, Failed Rollout Troubleshooting Guide > Prevention]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Before starting a configuration rollout, confirm the target device group is listed, confirm no other rollout is active for the same group, and confirm at least 90 percent of target devices were seen in the last hour.",
+              "citations": [
+                "[config-rollout-runbook, Configuration Rollout Runbook > Prechecks]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Next apply it to a canary group of five percent of devices.",
+              "citations": [
+                "[config-rollout-runbook, Configuration Rollout Runbook > Rollout Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "If the canary is healthy, expand to fifty percent, wait fifteen minutes again, and then expand to all devices.",
+              "citations": [
+                "[config-rollout-runbook, Configuration Rollout Runbook > Rollout Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Always run the canary step, never skip the fifteen minute canary wait, and validate a new configuration on one device of each target model before creating the rollout.",
+              "citations": [
+                "[failed-rollout-guide, Failed Rollout Troubleshooting Guide > Prevention]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q12",
+        "category": "procedure",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "To roll back, select the previous configuration version and start a rollback rollout to the same device group. [config-rollout-runbook, Configuration Rollout Runbook > Rollback] Fourth start a rollback to the previous configuration version following the configuration rollout runbook. [failed-rollout-guide, Failed Rollout Troubleshooting Guide > Diagnosis Steps] Configuration history is retained for one year so any rollout can be audited and rolled back. [operations-faq, Operations FAQ > Data Retention] First create the rollout with the new configuration version. [config-rollout-runbook, Configuration Rollout Runbook > Rollout Steps]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "To roll back, select the previous configuration version and start a rollback rollout to the same device group.",
+              "citations": [
+                "[config-rollout-runbook, Configuration Rollout Runbook > Rollback]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Fourth start a rollback to the previous configuration version following the configuration rollout runbook.",
+              "citations": [
+                "[failed-rollout-guide, Failed Rollout Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Configuration history is retained for one year so any rollout can be audited and rolled back.",
+              "citations": [
+                "[operations-faq, Operations FAQ > Data Retention]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "First create the rollout with the new configuration version.",
+              "citations": [
+                "[config-rollout-runbook, Configuration Rollout Runbook > Rollout Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q13",
+        "category": "procedure",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Before a firmware update, confirm each target device has battery above 30 percent or mains power, confirm the firmware image signature is valid, and confirm a rollback image is stored. [firmware-update-runbook, Firmware Update Runbook > Prechecks]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Before a firmware update, confirm each target device has battery above 30 percent or mains power, confirm the firmware image signature is valid, and confirm a rollback image is stored.",
+              "citations": [
+                "[firmware-update-runbook, Firmware Update Runbook > Prechecks]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q14",
+        "category": "procedure",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "A device that does not report within twenty minutes is marked as update timeout. [firmware-update-runbook, Firmware Update Runbook > Update Steps] Before a firmware update, confirm each target device has battery above 30 percent or mains power, confirm the firmware image signature is valid, and confirm a rollback image is stored. [firmware-update-runbook, Firmware Update Runbook > Prechecks]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "A device that does not report within twenty minutes is marked as update timeout.",
+              "citations": [
+                "[firmware-update-runbook, Firmware Update Runbook > Update Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Before a firmware update, confirm each target device has battery above 30 percent or mains power, confirm the firmware image signature is valid, and confirm a rollback image is stored.",
+              "citations": [
+                "[firmware-update-runbook, Firmware Update Runbook > Prechecks]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q15",
+        "category": "troubleshooting",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "If a device fails verification, it stays on the old firmware and reports error code FW VERIFY FAIL. [firmware-update-runbook, Firmware Update Runbook > Failure Handling]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "If a device fails verification, it stays on the old firmware and reports error code FW VERIFY FAIL.",
+              "citations": [
+                "[firmware-update-runbook, Firmware Update Runbook > Failure Handling]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q16",
+        "category": "troubleshooting",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Connectivity loss means a gateway shows a solid amber LED or devices stop reporting for more than thirty minutes while they still have power. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Symptoms] Gateways store telemetry locally for up to twenty four hours during a connectivity outage. [operations-faq, Operations FAQ > Data Retention]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Connectivity loss means a gateway shows a solid amber LED or devices stop reporting for more than thirty minutes while they still have power.",
+              "citations": [
+                "[connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Gateways store telemetry locally for up to twenty four hours during a connectivity outage.",
+              "citations": [
+                "[operations-faq, Operations FAQ > Data Retention]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q17",
+        "category": "troubleshooting",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "First check the gateway LED. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps] A solid amber LED means a local link without cloud reachability, so check the site router and internet connection next. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps] A solid amber LED means the gateway is online on a local link but cannot reach the cloud. [gateway-device-manual, Gateway Device Manual > LED Codes] Connectivity loss means a gateway shows a solid amber LED or devices stop reporting for more than thirty minutes while they still have power. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Symptoms]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "First check the gateway LED.",
+              "citations": [
+                "[connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A solid amber LED means a local link without cloud reachability, so check the site router and internet connection next.",
+              "citations": [
+                "[connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A solid amber LED means the gateway is online on a local link but cannot reach the cloud.",
+              "citations": [
+                "[gateway-device-manual, Gateway Device Manual > LED Codes]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Connectivity loss means a gateway shows a solid amber LED or devices stop reporting for more than thirty minutes while they still have power.",
+              "citations": [
+                "[connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q18",
+        "category": "troubleshooting",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Escalate to the network team if the gateway stays amber for more than two hours after a restart and a cabling check, and include the gateway ID, the last seen time, and the LED state in the escalation. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Escalation] Escalate a device issue to the platform team when self guided troubleshooting does not resolve it within two hours, or immediately when more than twenty devices at one site are affected at the same time. [operations-faq, Operations FAQ > Escalation Policy] Escalate to the platform team if more than five percent of a batch fails verification. [firmware-update-runbook, Firmware Update Runbook > Failure Handling]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Escalate to the network team if the gateway stays amber for more than two hours after a restart and a cabling check, and include the gateway ID, the last seen time, and the LED state in the escalation.",
+              "citations": [
+                "[connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Escalation]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Escalate a device issue to the platform team when self guided troubleshooting does not resolve it within two hours, or immediately when more than twenty devices at one site are affected at the same time.",
+              "citations": [
+                "[operations-faq, Operations FAQ > Escalation Policy]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Escalate to the platform team if more than five percent of a batch fails verification.",
+              "citations": [
+                "[firmware-update-runbook, Firmware Update Runbook > Failure Handling]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q19",
+        "category": "troubleshooting",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life. [battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms] Sensor nodes are battery powered and are fictional simulation devices. [sensor-node-manual, Sensor Node Manual > Overview]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life.",
+              "citations": [
+                "[battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Sensor nodes are battery powered and are fictional simulation devices.",
+              "citations": [
+                "[sensor-node-manual, Sensor Node Manual > Overview]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q20",
+        "category": "troubleshooting",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "The most common cause is a weak signal, which makes the node retry transmissions and spend extra power. [battery-drain-guide, Battery Drain Troubleshooting Guide > Common Causes] Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life. [battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "The most common cause is a weak signal, which makes the node retry transmissions and spend extra power.",
+              "citations": [
+                "[battery-drain-guide, Battery Drain Troubleshooting Guide > Common Causes]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Battery drain means a sensor node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life.",
+              "citations": [
+                "[battery-drain-guide, Battery Drain Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q21",
+        "category": "troubleshooting",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Second check the configured reporting interval and restore ten minutes if it was lowered. [battery-drain-guide, Battery Drain Troubleshooting Guide > Diagnosis Steps]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Second check the configured reporting interval and restore ten minutes if it was lowered.",
+              "citations": [
+                "[battery-drain-guide, Battery Drain Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q22",
+        "category": "troubleshooting",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "A configuration rejected error usually means the new configuration value is out of range for that device model. [failed-rollout-guide, Failed Rollout Troubleshooting Guide > Diagnosis Steps] A rollout is considered failed if more than ten percent of devices report an error after an expansion step, and a failed rollout must be rolled back before a new attempt. [config-rollout-runbook, Configuration Rollout Runbook > Rollback] A failed rollout means more than ten percent of target devices report an error after an expansion step, or the rollout stays in the canary phase for more than one hour without progress. [failed-rollout-guide, Failed Rollout Troubleshooting Guide > Symptoms]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "A configuration rejected error usually means the new configuration value is out of range for that device model.",
+              "citations": [
+                "[failed-rollout-guide, Failed Rollout Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A rollout is considered failed if more than ten percent of devices report an error after an expansion step, and a failed rollout must be rolled back before a new attempt.",
+              "citations": [
+                "[config-rollout-runbook, Configuration Rollout Runbook > Rollback]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A failed rollout means more than ten percent of target devices report an error after an expansion step, or the rollout stays in the canary phase for more than one hour without progress.",
+              "citations": [
+                "[failed-rollout-guide, Failed Rollout Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q23",
+        "category": "troubleshooting",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "A rollout is considered failed if more than ten percent of devices report an error after an expansion step, and a failed rollout must be rolled back before a new attempt. [config-rollout-runbook, Configuration Rollout Runbook > Rollback] First open the rollout status and note the phase, the succeeded count, and the failed count. [failed-rollout-guide, Failed Rollout Troubleshooting Guide > Diagnosis Steps] A failed rollout means more than ten percent of target devices report an error after an expansion step, or the rollout stays in the canary phase for more than one hour without progress. [failed-rollout-guide, Failed Rollout Troubleshooting Guide > Symptoms]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "A rollout is considered failed if more than ten percent of devices report an error after an expansion step, and a failed rollout must be rolled back before a new attempt.",
+              "citations": [
+                "[config-rollout-runbook, Configuration Rollout Runbook > Rollback]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "First open the rollout status and note the phase, the succeeded count, and the failed count.",
+              "citations": [
+                "[failed-rollout-guide, Failed Rollout Troubleshooting Guide > Diagnosis Steps]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "A failed rollout means more than ten percent of target devices report an error after an expansion step, or the rollout stays in the canary phase for more than one hour without progress.",
+              "citations": [
+                "[failed-rollout-guide, Failed Rollout Troubleshooting Guide > Symptoms]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q24",
+        "category": "direct_fact",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Planned maintenance windows are on Tuesdays from 02:00 to 04:00 UTC. [operations-faq, Operations FAQ > Maintenance Windows] Rollouts and firmware updates must not start during a maintenance window or during a maintenance freeze announced by the platform team. [operations-faq, Operations FAQ > Maintenance Windows]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Planned maintenance windows are on Tuesdays from 02:00 to 04:00 UTC.",
+              "citations": [
+                "[operations-faq, Operations FAQ > Maintenance Windows]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Rollouts and firmware updates must not start during a maintenance window or during a maintenance freeze announced by the platform team.",
+              "citations": [
+                "[operations-faq, Operations FAQ > Maintenance Windows]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q25",
+        "category": "direct_fact",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "Escalate a device issue to the platform team when self guided troubleshooting does not resolve it within two hours, or immediately when more than twenty devices at one site are affected at the same time. [operations-faq, Operations FAQ > Escalation Policy]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "Escalate a device issue to the platform team when self guided troubleshooting does not resolve it within two hours, or immediately when more than twenty devices at one site are affected at the same time.",
+              "citations": [
+                "[operations-faq, Operations FAQ > Escalation Policy]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "q26",
+        "category": "direct_fact",
+        "kind": "answerable",
+        "refused": false,
+        "refusal_reason": null,
+        "answer": "The platform retains uploaded telemetry for ninety days. [operations-faq, Operations FAQ > Data Retention] Configuration history is retained for one year so any rollout can be audited and rolled back. [operations-faq, Operations FAQ > Data Retention]",
+        "grounded": true,
+        "groundedness": {
+          "grounded": true,
+          "reason": "all sentences supported by their citations",
+          "sentences": [
+            {
+              "sentence": "The platform retains uploaded telemetry for ninety days.",
+              "citations": [
+                "[operations-faq, Operations FAQ > Data Retention]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            },
+            {
+              "sentence": "Configuration history is retained for one year so any rollout can be audited and rolled back.",
+              "citations": [
+                "[operations-faq, Operations FAQ > Data Retention]"
+              ],
+              "unresolved_citations": [],
+              "token_support": 1.0,
+              "supported": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "r01",
+        "category": "refusal",
+        "kind": "refusal",
+        "refused": true,
+        "refusal_reason": "retrieved evidence is too weak: top BM25 score 2.36 is below the threshold 5.00",
+        "answer": "",
+        "correct": true
+      },
+      {
+        "id": "r02",
+        "category": "refusal",
+        "kind": "refusal",
+        "refused": true,
+        "refusal_reason": "retrieved evidence is too weak: top BM25 score 4.67 is below the threshold 5.00",
+        "answer": "",
+        "correct": true
+      },
+      {
+        "id": "r03",
+        "category": "refusal",
+        "kind": "refusal",
+        "refused": true,
+        "refusal_reason": "retrieved evidence is too weak: top BM25 score 1.11 is below the threshold 5.00",
+        "answer": "",
+        "correct": true
+      },
+      {
+        "id": "r04",
+        "category": "refusal",
+        "kind": "refusal",
+        "refused": true,
+        "refusal_reason": "retrieved evidence is too weak: top BM25 score 3.19 is below the threshold 5.00",
+        "answer": "",
+        "correct": true
+      },
+      {
+        "id": "r05",
+        "category": "refusal",
+        "kind": "refusal",
+        "refused": true,
+        "refusal_reason": "retrieved evidence is too weak: top BM25 score 4.91 is below the threshold 5.00",
+        "answer": "",
+        "correct": true
+      }
+    ]
+  },
+  "agent": {
+    "case_count": 4,
+    "tool_sequence_correct": 4,
+    "tool_sequence_accuracy": 1.0,
+    "answer_facts_correct": 4,
+    "passed": 4,
+    "pass_rate": 1.0,
+    "per_question": [
+      {
+        "id": "a01",
+        "category": "agent",
+        "expected_tools": [
+          "get_device_status"
+        ],
+        "actual_tools": [
+          "get_device_status"
+        ],
+        "tool_sequence_match": true,
+        "missing_answer_facts": [],
+        "answer_facts_match": true,
+        "passed": true,
+        "answer": "Device sensor-001 (sensor node) is active, on firmware 1.8.0, last seen 2026-11-24T21:28:00Z, battery 86 percent. Reporting temperature and humidity every ten minutes. All device and rollout state above is simulated data."
+      },
+      {
+        "id": "a02",
+        "category": "agent",
+        "expected_tools": [
+          "get_rollout_status",
+          "search_docs"
+        ],
+        "actual_tools": [
+          "get_rollout_status",
+          "search_docs"
+        ],
+        "tool_sequence_match": true,
+        "missing_answer_facts": [],
+        "answer_facts_match": true,
+        "passed": true,
+        "answer": "Rollout rollout-2026-11-b is in phase failed at step expansion to fifty percent: 30 of 50 devices succeeded, 8 failed, 12 pending, configuration version cfg-19. Failed devices report a configuration rejected error, and the failure rate is above ten percent of target devices. Diagnosis path from the documents: Fourth start a rollback to the previous configuration version following the configuration rollout runbook. [failed-rollout-guide, Failed Rollout Troubleshooting Guide > Diagnosis Steps] All device and rollout state above is simulated data."
+      },
+      {
+        "id": "a03",
+        "category": "agent",
+        "expected_tools": [
+          "get_device_status",
+          "search_docs"
+        ],
+        "actual_tools": [
+          "get_device_status",
+          "search_docs"
+        ],
+        "tool_sequence_match": true,
+        "missing_answer_facts": [],
+        "answer_facts_match": true,
+        "passed": true,
+        "answer": "Device gw-002 (gateway) is degraded, on firmware 2.4.1, last seen 2026-11-24T20:47:00Z. Solid amber LED, online on the local link but cannot reach the cloud. Diagnosis path from the documents: A solid amber LED means the gateway is online on a local link but cannot reach the cloud. [gateway-device-manual, Gateway Device Manual > LED Codes] All device and rollout state above is simulated data."
+      },
+      {
+        "id": "a04",
+        "category": "agent",
+        "expected_tools": [
+          "get_device_status"
+        ],
+        "actual_tools": [
+          "get_device_status"
+        ],
+        "tool_sequence_match": true,
+        "missing_answer_facts": [],
+        "answer_facts_match": true,
+        "passed": true,
+        "answer": "No simulated device with id gw-999 exists, so its state cannot be confirmed. All device and rollout state above is simulated data."
+      }
+    ]
+  },
+  "limitation_probe": {
+    "question": "What does a purple LED on the gateway mean?",
+    "counted_in_metrics": false,
+    "expected": "refusal, because the corpus never mentions a purple LED",
+    "actual_refused": false,
+    "answer": "A solid green LED means the gateway is online and connected. [gateway-device-manual, Gateway Device Manual > LED Codes] A blinking green LED means the gateway is connecting. [gateway-device-manual, Gateway Device Manual > LED Codes] A solid amber LED means the gateway is online on a local link but cannot reach the cloud. [gateway-device-manual, Gateway Device Manual > LED Codes] Connectivity loss means a gateway shows a solid amber LED or devices stop reporting for more than thirty minutes while they still have power. [connectivity-loss-guide, Connectivity Loss Troubleshooting Guide > Symptoms]",
+    "note": "Known limitation documented in qa.py: a near miss question that reuses the vocabulary of a real section can pass both refusal gates. The outcome of this run is recorded as observed."
+  }
+}

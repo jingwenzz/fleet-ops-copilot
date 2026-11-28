@@ -1,7 +1,7 @@
 # Retrieval Recall Report
 
-Date: 2026-11-18
-Golden set: eval/golden_set.json v1 (26 questions)
+Date: 2026-11-28
+Golden set: eval/golden_set.json v2 (answerable questions only) (26 questions)
 Corpus: 8 documents, 26 chunks
 Chunking: max_words=450, overlap_words=50
 Embedding provider: FakeEmbeddingProvider (deterministic, offline, not a real model)
