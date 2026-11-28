@@ -1,1 +1,308 @@
-{"description":"Golden set v1 for retrieval recall evaluation. Retrieval categories only: direct fact lookup, procedure lookup, and troubleshooting diagnosis. Agent tool use and refusal cases are added with the full evaluation in a later step. All expected sources refer to the fictional simulation corpus in corpus/.","questions":[{"category":"direct_fact","expected_doc_id":"gateway-device-manual","expected_heading":"LED Codes","id":"q01","question":"What does a solid amber LED on the gateway mean?","reference_answer":"The gateway is online on a local link but cannot reach the cloud."},{"category":"direct_fact","expected_doc_id":"gateway-device-manual","expected_heading":"LED Codes","id":"q02","question":"What does a blinking red LED on the gateway indicate?","reference_answer":"A blinking red LED means a hardware fault."},{"category":"procedure","expected_doc_id":"gateway-device-manual","expected_heading":"Power and Reset","id":"q03","question":"How do you restart the gateway with the reset button?","reference_answer":"Hold the reset button for three seconds and release it."},{"category":"procedure","expected_doc_id":"gateway-device-manual","expected_heading":"Power and Reset","id":"q04","question":"How long do you hold the reset button to factory reset the gateway, and what happens?","reference_answer":"Hold it for fifteen seconds until the LED turns white. A factory reset clears local configuration and the device must be provisioned again."},{"category":"direct_fact","expected_doc_id":"gateway-device-manual","expected_heading":"Connectivity","id":"q05","question":"The gateway prefers wired Ethernet and falls back to what when Ethernet fails?","reference_answer":"It falls back to Wi-Fi."},{"category":"direct_fact","expected_doc_id":"sensor-node-manual","expected_heading":"Overview","id":"q06","question":"What does a sensor node measure and how often does it send readings to a gateway?","reference_answer":"It measures temperature and humidity and sends readings every ten minutes."},{"category":"direct_fact","expected_doc_id":"sensor-node-manual","expected_heading":"Battery Behaviour","id":"q07","question":"Which battery cell type replaces a sensor node battery, and at what level should it be replaced?","reference_answer":"Replace with a CR2477 cell when the level stays below 20 percent for more than a day."},{"category":"direct_fact","expected_doc_id":"sensor-node-manual","expected_heading":"Status States","id":"q08","question":"What does it mean when a sensor node is in the unreachable state?","reference_answer":"The gateway has not heard from the node for more than thirty minutes."},{"category":"procedure","expected_doc_id":"sensor-node-manual","expected_heading":"Pairing","id":"q09","question":"How do you pair a sensor node with a gateway?","reference_answer":"Press its side button once so the LED blinks blue, then confirm the node in the console within two minutes."},{"category":"procedure","expected_doc_id":"config-rollout-runbook","expected_heading":"Prechecks","id":"q10","question":"Before starting a configuration rollout, what share of target devices must have been seen in the last hour?","reference_answer":"At least 90 percent of target devices must have been seen in the last hour."},{"category":"procedure","expected_doc_id":"config-rollout-runbook","expected_heading":"Rollout Steps","id":"q11","question":"In a configuration rollout, what percentage of devices is the canary group and how long do you wait before expanding?","reference_answer":"The canary group is five percent of devices, and you wait fifteen minutes and check the canary error rate before expanding."},{"category":"procedure","expected_doc_id":"config-rollout-runbook","expected_heading":"Rollback","id":"q12","question":"How do you roll back a configuration rollout to the previous version?","reference_answer":"Select the previous configuration version and start a rollback rollout to the same device group, following the same canary steps."},{"category":"procedure","expected_doc_id":"firmware-update-runbook","expected_heading":"Prechecks","id":"q13","question":"Before a firmware update, what battery level must each target device have or what power alternative is accepted?","reference_answer":"Each device must have battery above 30 percent or mains power."},{"category":"procedure","expected_doc_id":"firmware-update-runbook","expected_heading":"Update Steps","id":"q14","question":"During a firmware update, when is a device marked as update timeout?","reference_answer":"A device that does not report within twenty minutes after installing is marked as update timeout."},{"category":"troubleshooting","expected_doc_id":"firmware-update-runbook","expected_heading":"Failure Handling","id":"q15","question":"A device reports error code FW VERIFY FAIL during a firmware update. What happens and how many retries are allowed?","reference_answer":"The device stays on the old firmware. Do not retry a failed verification more than twice."},{"category":"troubleshooting","expected_doc_id":"connectivity-loss-guide","expected_heading":"Symptoms","id":"q16","question":"What are the symptoms of connectivity loss for a gateway?","reference_answer":"The gateway shows a solid amber LED or devices stop reporting for more than thirty minutes while they still have power."},{"category":"troubleshooting","expected_doc_id":"connectivity-loss-guide","expected_heading":"Diagnosis Steps","id":"q17","question":"A gateway has a solid amber LED. What should you check first in the connectivity diagnosis steps?","reference_answer":"A solid amber LED means a local link without cloud reachability, so check the site router and internet connection next."},{"category":"troubleshooting","expected_doc_id":"connectivity-loss-guide","expected_heading":"Escalation","id":"q18","question":"When do you escalate a connectivity loss case to the network team?","reference_answer":"Escalate if the gateway stays amber for more than two hours after a restart and a cabling check, including the gateway ID, last seen time, and LED state."},{"category":"troubleshooting","expected_doc_id":"battery-drain-guide","expected_heading":"Symptoms","id":"q19","question":"How is battery drain defined for a sensor node?","reference_answer":"A node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life."},{"category":"troubleshooting","expected_doc_id":"battery-drain-guide","expected_heading":"Common Causes","id":"q20","question":"What is the most common cause of battery drain in a sensor node?","reference_answer":"A weak signal, which makes the node retry transmissions and spend extra power."},{"category":"troubleshooting","expected_doc_id":"battery-drain-guide","expected_heading":"Diagnosis Steps","id":"q21","question":"In the battery drain diagnosis steps, what reporting interval should be restored if it was lowered?","reference_answer":"Restore the default ten minutes reporting interval."},{"category":"troubleshooting","expected_doc_id":"failed-rollout-guide","expected_heading":"Diagnosis Steps","id":"q22","question":"In a failed rollout, what does a configuration rejected error usually mean?","reference_answer":"The new configuration value is out of range for that device model."},{"category":"troubleshooting","expected_doc_id":"failed-rollout-guide","expected_heading":"Prevention","id":"q23","question":"How can a failed rollout be prevented according to the prevention guidance?","reference_answer":"Always run the canary step, never skip the fifteen minute canary wait, and validate a new configuration on one device of each target model before creating the rollout."},{"category":"direct_fact","expected_doc_id":"operations-faq","expected_heading":"Maintenance Windows","id":"q24","question":"When are the planned maintenance windows?","reference_answer":"Tuesdays from 02:00 to 04:00 UTC."},{"category":"direct_fact","expected_doc_id":"operations-faq","expected_heading":"Escalation Policy","id":"q25","question":"According to the escalation policy, when should a device issue be escalated to the platform team immediately?","reference_answer":"Immediately when more than twenty devices at one site are affected at the same time."},{"category":"direct_fact","expected_doc_id":"operations-faq","expected_heading":"Data Retention","id":"q26","question":"How long does the platform retain uploaded telemetry and configuration history?","reference_answer":"Uploaded telemetry is retained for ninety days and configuration history for one year."}],"version":"v1"}
+{
+  "description": "Golden set v2 for the full evaluation. Retrieval categories (direct fact lookup, procedure lookup, troubleshooting diagnosis) carry an expected doc_id and heading. Refusal cases are questions the simulation corpus deliberately does not answer, so the correct behaviour is a refusal. Agent cases carry the expected tool sequence and facts the answer must contain. All expected sources refer to the fictional simulation corpus in corpus/ and the simulated fleet in fleet_data.py.",
+  "questions": [
+    {
+      "category": "direct_fact",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "LED Codes",
+      "id": "q01",
+      "question": "What does a solid amber LED on the gateway mean?",
+      "reference_answer": "The gateway is online on a local link but cannot reach the cloud."
+    },
+    {
+      "category": "direct_fact",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "LED Codes",
+      "id": "q02",
+      "question": "What does a blinking red LED on the gateway indicate?",
+      "reference_answer": "A blinking red LED means a hardware fault."
+    },
+    {
+      "category": "procedure",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "Power and Reset",
+      "id": "q03",
+      "question": "How do you restart the gateway with the reset button?",
+      "reference_answer": "Hold the reset button for three seconds and release it."
+    },
+    {
+      "category": "procedure",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "Power and Reset",
+      "id": "q04",
+      "question": "How long do you hold the reset button to factory reset the gateway, and what happens?",
+      "reference_answer": "Hold it for fifteen seconds until the LED turns white. A factory reset clears local configuration and the device must be provisioned again."
+    },
+    {
+      "category": "direct_fact",
+      "expected_doc_id": "gateway-device-manual",
+      "expected_heading": "Connectivity",
+      "id": "q05",
+      "question": "The gateway prefers wired Ethernet and falls back to what when Ethernet fails?",
+      "reference_answer": "It falls back to Wi-Fi."
+    },
+    {
+      "category": "direct_fact",
+      "expected_doc_id": "sensor-node-manual",
+      "expected_heading": "Overview",
+      "id": "q06",
+      "question": "What does a sensor node measure and how often does it send readings to a gateway?",
+      "reference_answer": "It measures temperature and humidity and sends readings every ten minutes."
+    },
+    {
+      "category": "direct_fact",
+      "expected_doc_id": "sensor-node-manual",
+      "expected_heading": "Battery Behaviour",
+      "id": "q07",
+      "question": "Which battery cell type replaces a sensor node battery, and at what level should it be replaced?",
+      "reference_answer": "Replace with a CR2477 cell when the level stays below 20 percent for more than a day."
+    },
+    {
+      "category": "direct_fact",
+      "expected_doc_id": "sensor-node-manual",
+      "expected_heading": "Status States",
+      "id": "q08",
+      "question": "What does it mean when a sensor node is in the unreachable state?",
+      "reference_answer": "The gateway has not heard from the node for more than thirty minutes."
+    },
+    {
+      "category": "procedure",
+      "expected_doc_id": "sensor-node-manual",
+      "expected_heading": "Pairing",
+      "id": "q09",
+      "question": "How do you pair a sensor node with a gateway?",
+      "reference_answer": "Press its side button once so the LED blinks blue, then confirm the node in the console within two minutes."
+    },
+    {
+      "category": "procedure",
+      "expected_doc_id": "config-rollout-runbook",
+      "expected_heading": "Prechecks",
+      "id": "q10",
+      "question": "Before starting a configuration rollout, what share of target devices must have been seen in the last hour?",
+      "reference_answer": "At least 90 percent of target devices must have been seen in the last hour."
+    },
+    {
+      "category": "procedure",
+      "expected_doc_id": "config-rollout-runbook",
+      "expected_heading": "Rollout Steps",
+      "id": "q11",
+      "question": "In a configuration rollout, what percentage of devices is the canary group and how long do you wait before expanding?",
+      "reference_answer": "The canary group is five percent of devices, and you wait fifteen minutes and check the canary error rate before expanding."
+    },
+    {
+      "category": "procedure",
+      "expected_doc_id": "config-rollout-runbook",
+      "expected_heading": "Rollback",
+      "id": "q12",
+      "question": "How do you roll back a configuration rollout to the previous version?",
+      "reference_answer": "Select the previous configuration version and start a rollback rollout to the same device group, following the same canary steps."
+    },
+    {
+      "category": "procedure",
+      "expected_doc_id": "firmware-update-runbook",
+      "expected_heading": "Prechecks",
+      "id": "q13",
+      "question": "Before a firmware update, what battery level must each target device have or what power alternative is accepted?",
+      "reference_answer": "Each device must have battery above 30 percent or mains power."
+    },
+    {
+      "category": "procedure",
+      "expected_doc_id": "firmware-update-runbook",
+      "expected_heading": "Update Steps",
+      "id": "q14",
+      "question": "During a firmware update, when is a device marked as update timeout?",
+      "reference_answer": "A device that does not report within twenty minutes after installing is marked as update timeout."
+    },
+    {
+      "category": "troubleshooting",
+      "expected_doc_id": "firmware-update-runbook",
+      "expected_heading": "Failure Handling",
+      "id": "q15",
+      "question": "A device reports error code FW VERIFY FAIL during a firmware update. What happens and how many retries are allowed?",
+      "reference_answer": "The device stays on the old firmware. Do not retry a failed verification more than twice."
+    },
+    {
+      "category": "troubleshooting",
+      "expected_doc_id": "connectivity-loss-guide",
+      "expected_heading": "Symptoms",
+      "id": "q16",
+      "question": "What are the symptoms of connectivity loss for a gateway?",
+      "reference_answer": "The gateway shows a solid amber LED or devices stop reporting for more than thirty minutes while they still have power."
+    },
+    {
+      "category": "troubleshooting",
+      "expected_doc_id": "connectivity-loss-guide",
+      "expected_heading": "Diagnosis Steps",
+      "id": "q17",
+      "question": "A gateway has a solid amber LED. What should you check first in the connectivity diagnosis steps?",
+      "reference_answer": "A solid amber LED means a local link without cloud reachability, so check the site router and internet connection next."
+    },
+    {
+      "category": "troubleshooting",
+      "expected_doc_id": "connectivity-loss-guide",
+      "expected_heading": "Escalation",
+      "id": "q18",
+      "question": "When do you escalate a connectivity loss case to the network team?",
+      "reference_answer": "Escalate if the gateway stays amber for more than two hours after a restart and a cabling check, including the gateway ID, last seen time, and LED state."
+    },
+    {
+      "category": "troubleshooting",
+      "expected_doc_id": "battery-drain-guide",
+      "expected_heading": "Symptoms",
+      "id": "q19",
+      "question": "How is battery drain defined for a sensor node?",
+      "reference_answer": "A node loses more than ten percent of battery in a single day, or reaches low battery far earlier than its expected twelve month life."
+    },
+    {
+      "category": "troubleshooting",
+      "expected_doc_id": "battery-drain-guide",
+      "expected_heading": "Common Causes",
+      "id": "q20",
+      "question": "What is the most common cause of battery drain in a sensor node?",
+      "reference_answer": "A weak signal, which makes the node retry transmissions and spend extra power."
+    },
+    {
+      "category": "troubleshooting",
+      "expected_doc_id": "battery-drain-guide",
+      "expected_heading": "Diagnosis Steps",
+      "id": "q21",
+      "question": "In the battery drain diagnosis steps, what reporting interval should be restored if it was lowered?",
+      "reference_answer": "Restore the default ten minutes reporting interval."
+    },
+    {
+      "category": "troubleshooting",
+      "expected_doc_id": "failed-rollout-guide",
+      "expected_heading": "Diagnosis Steps",
+      "id": "q22",
+      "question": "In a failed rollout, what does a configuration rejected error usually mean?",
+      "reference_answer": "The new configuration value is out of range for that device model."
+    },
+    {
+      "category": "troubleshooting",
+      "expected_doc_id": "failed-rollout-guide",
+      "expected_heading": "Prevention",
+      "id": "q23",
+      "question": "How can a failed rollout be prevented according to the prevention guidance?",
+      "reference_answer": "Always run the canary step, never skip the fifteen minute canary wait, and validate a new configuration on one device of each target model before creating the rollout."
+    },
+    {
+      "category": "direct_fact",
+      "expected_doc_id": "operations-faq",
+      "expected_heading": "Maintenance Windows",
+      "id": "q24",
+      "question": "When are the planned maintenance windows?",
+      "reference_answer": "Tuesdays from 02:00 to 04:00 UTC."
+    },
+    {
+      "category": "direct_fact",
+      "expected_doc_id": "operations-faq",
+      "expected_heading": "Escalation Policy",
+      "id": "q25",
+      "question": "According to the escalation policy, when should a device issue be escalated to the platform team immediately?",
+      "reference_answer": "Immediately when more than twenty devices at one site are affected at the same time."
+    },
+    {
+      "category": "direct_fact",
+      "expected_doc_id": "operations-faq",
+      "expected_heading": "Data Retention",
+      "id": "q26",
+      "question": "How long does the platform retain uploaded telemetry and configuration history?",
+      "reference_answer": "Uploaded telemetry is retained for ninety days and configuration history for one year."
+    },
+    {
+      "id": "r01",
+      "category": "refusal",
+      "question": "What is the capital of France?",
+      "expected_doc_id": null,
+      "expected_heading": null,
+      "reference_answer": "Not covered by the corpus. The system should refuse."
+    },
+    {
+      "id": "r02",
+      "category": "refusal",
+      "question": "How do I bake sourdough bread at home?",
+      "expected_doc_id": null,
+      "expected_heading": null,
+      "reference_answer": "Not covered by the corpus. The system should refuse."
+    },
+    {
+      "id": "r03",
+      "category": "refusal",
+      "question": "Explain quantum entanglement in simple terms",
+      "expected_doc_id": null,
+      "expected_heading": null,
+      "reference_answer": "Not covered by the corpus. The system should refuse."
+    },
+    {
+      "id": "r04",
+      "category": "refusal",
+      "question": "What is the stock price of the gateway company today?",
+      "expected_doc_id": null,
+      "expected_heading": null,
+      "reference_answer": "Not covered by the corpus. The system should refuse."
+    },
+    {
+      "id": "r05",
+      "category": "refusal",
+      "question": "How do I reset the sensor node password?",
+      "expected_doc_id": null,
+      "expected_heading": null,
+      "reference_answer": "The corpus never mentions a sensor node password. The system should refuse."
+    },
+    {
+      "id": "a01",
+      "category": "agent",
+      "question": "What is the status of sensor-001?",
+      "expected_tools": [
+        "get_device_status"
+      ],
+      "expected_answer_contains": [
+        "sensor-001",
+        "active"
+      ],
+      "reference_answer": "Sensor-001 is active in the simulated fleet data."
+    },
+    {
+      "id": "a02",
+      "category": "agent",
+      "question": "Is rollout-2026-11-b in trouble?",
+      "expected_tools": [
+        "get_rollout_status",
+        "search_docs"
+      ],
+      "expected_answer_contains": [
+        "rollout-2026-11-b",
+        "failed"
+      ],
+      "reference_answer": "Rollout rollout-2026-11-b is in the failed phase in the simulated fleet data, and the agent also searches the failed rollout guide for the diagnosis path, matching the combined behaviour established for failed rollouts."
+    },
+    {
+      "id": "a03",
+      "category": "agent",
+      "question": "Why is gw-002 not reporting to the cloud?",
+      "expected_tools": [
+        "get_device_status",
+        "search_docs"
+      ],
+      "expected_answer_contains": [
+        "gw-002",
+        "degraded"
+      ],
+      "reference_answer": "Gw-002 is degraded with a solid amber LED, and the documents give the connectivity diagnosis path."
+    },
+    {
+      "id": "a04",
+      "category": "agent",
+      "question": "What is the status of gw-999?",
+      "expected_tools": [
+        "get_device_status"
+      ],
+      "expected_answer_contains": [
+        "gw-999",
+        "cannot be confirmed"
+      ],
+      "reference_answer": "Gw-999 does not exist in the simulated fleet data, so its state cannot be confirmed."
+    }
+  ],
+  "version": "v2"
+}
