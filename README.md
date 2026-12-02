@@ -2,7 +2,7 @@
 
 Device operations assistant that answers questions over operations documents with citations, refuses when evidence is insufficient, and uses tools over simulated fleet data for diagnosis.
 
-Status: early build. Corpus ingestion, chunking, hybrid retrieval (BM25 plus vector, fused with reciprocal rank fusion), the grounded question answering service, the agent tool calling loop over simulated fleet data, and the full evaluation over golden set v2 are in place. A scripted demo and final polish are built in a later step and are not claimed here.
+Status: v1 complete. Corpus ingestion, chunking, hybrid retrieval (BM25 plus vector, fused with reciprocal rank fusion), the grounded question answering service, the agent tool calling loop over simulated fleet data, the full evaluation over golden set v2, and a scripted end to end demo are in place. See `RESUME_BULLETS.md` for the resume draft grounded in the evaluation report.
 
 All fleet and document content in `corpus/` is fictional simulation data for a portfolio project.
 
@@ -12,6 +12,8 @@ All fleet and document content in `corpus/` is fictional simulation data for a p
 - `src/fleet_ops_copilot/`: chunking, provider interfaces, local vector store, ingestion, hybrid retrieval, recall evaluation, the QA service (`qa.py`), its FastAPI layer (`api.py`), the simulated fleet data (`fleet_data.py`), and the agent loop (`agent.py`).
 - `eval/`: golden set v2 (35 questions: 26 answerable, 5 refusal, 4 agent), the recall evaluation script, and the full evaluation script with its generated reports.
 - `tests/`: offline tests using a deterministic fake embedding provider. No API key is required.
+- `demo.py`: scripted end to end demo with five scenarios (grounded answer, refusal, two agent diagnoses, unknown device).
+- `RESUME_BULLETS.md`: resume bullet draft, every claim traced to code or to the evaluation report.
 - `DESIGN.md`: architecture, corpus plan, and evaluation plan.
 
 ## Run tests
@@ -19,6 +21,14 @@ All fleet and document content in `corpus/` is fictional simulation data for a p
 ```bash
 python -m pytest
 ```
+
+## Demo
+
+```bash
+python demo.py
+```
+
+The demo runs five fixed scenarios against the real offline pipeline: a grounded answer with citations for the amber LED question, a refusal for a question the corpus does not cover, an agent diagnosis for gateway gw-002 that combines `get_device_status` with `search_docs`, an agent diagnosis for the failed rollout-2026-11-b, and an unknown device (gw-999) that the agent reports as unconfirmed instead of inventing a state. Tool call logs are printed for the agent scenarios.
 
 ## Ask questions
 
